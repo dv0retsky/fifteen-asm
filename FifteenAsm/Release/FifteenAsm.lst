@@ -1,0 +1,1272 @@
+Microsoft (R) Macro Assembler Version 14.41.34120.0	    11/05/24 14:00:15
+Main.asm						     Page 1 - 1
+
+
+				.386
+				.model flat, stdcall
+				.stack 4096
+				
+				include WinApiConstants.inc
+ = 00000000		      C MB_OK                                equ 0
+ = 00000030		      C MB_ICONEXCLAMATION                   equ 00000030h
+ = 00000004		      C MB_YESNO                             equ 00000004h
+			      C 
+ = 00000001		      C DT_CENTER                            equ 1h
+ = 00000004		      C DT_VCENTER                           equ 4h
+ = 00000020		      C DT_SINGLELINE                        equ 20h
+			      C 
+ = 00000001		      C TRANSPARENT                          equ 1
+ = 00000002		      C OPAQUE                               equ 2
+			      C 
+ = 0000000D		      C CR                                   equ 13
+ = 0000000A		      C LF                                   equ 10
+			      C 
+ = 00000000		      C NULL                                 equ 0
+ = 00000001		      C TRUE                                 equ 1
+ = 00000000		      C FALSE                                equ 0
+			      C 
+ = 00007F00		      C IDC_ARROW                            equ 32512
+			      C 
+ = 00000006		      C IDYES                                equ 6
+ = 00000007		      C IDNO                                 equ 7
+			      C 
+ = 0000000A		      C SW_SHOWDEFAULT                       equ 10
+			      C 
+ = 0000000F		      C COLOR_BTNFACE                        equ 15
+ = 00000010		      C COLOR_BTNSHADOW                      equ 16
+			      C 
+ = 00000001		      C CS_VREDRAW                           equ 1h
+ = 00000002		      C CS_HREDRAW                           equ 2h
+ = 00002000		      C CS_BYTEALIGNWINDOW                   equ 2000h
+			      C 
+ = 00000000		      C SM_CXSCREEN                          equ 0
+ = 00000001		      C SM_CYSCREEN                          equ 1
+			      C 
+ = 00000001		      C SW_SHOWNORMAL                        equ 1
+			      C 
+ = 0000F060		      C SC_CLOSE                             equ 0F060h
+			      C 
+ = 00000111		      C WM_COMMAND                           equ 111h
+ = 00000112		      C WM_SYSCOMMAND                        equ 112h
+ = 00000002		      C WM_DESTROY                           equ 2h
+ = 00000010		      C WM_CLOSE                             equ 10h
+ = 0000000F		      C WM_PAINT                             equ 0Fh
+ = 00000100		      C WM_KEYDOWN                           equ 100h
+ = 00000101		      C WM_KEYUP                             equ 101h
+ = 00000201		      C WM_LBUTTONDOWN                       equ 201h
+ = 00000202		      C WM_LBUTTONUP                         equ 202h
+ = 00000203		      C WM_LBUTTONDBLCLK                     equ 203h
+			      C 
+ = 00000000		      C WS_OVERLAPPED                        equ 0h
+ = 80000000		      C WS_POPUP                             equ 80000000h
+ = 40000000		      C WS_CHILD                             equ 40000000h
+ = 20000000		      C WS_MINIMIZE                          equ 20000000h
+ = 10000000		      C WS_VISIBLE                           equ 10000000h
+ = 08000000		      C WS_DISABLED                          equ 8000000h
+ = 04000000		      C WS_CLIPSIBLINGS                      equ 4000000h
+ = 02000000		      C WS_CLIPCHILDREN                      equ 2000000h
+ = 01000000		      C WS_MAXIMIZE                          equ 1000000h
+ = 00C00000		      C WS_CAPTION                           equ 0C00000h
+ = 00800000		      C WS_BORDER                            equ 800000h
+ = 00400000		      C WS_DLGFRAME                          equ 400000h
+ = 00200000		      C WS_VSCROLL                           equ 200000h
+ = 00100000		      C WS_HSCROLL                           equ 100000h
+ = 00080000		      C WS_SYSMENU                           equ 80000h
+ = 00040000		      C WS_THICKFRAME                        equ 40000h
+ = 00020000		      C WS_GROUP                             equ 20000h
+ = 00010000		      C WS_TABSTOP                           equ 10000h
+ = 00020000		      C WS_MINIMIZEBOX                       equ 20000h
+ = 00010000		      C WS_MAXIMIZEBOX                       equ 10000h
+ = 00000000		      C WS_TILED                             equ WS_OVERLAPPED
+ = 20000000		      C WS_ICONIC                            equ WS_MINIMIZE
+ = 00040000		      C WS_SIZEBOX                           equ WS_THICKFRAME
+ = 00CF0000		      C WS_OVERLAPPEDWINDOW                  equ WS_OVERLAPPED OR WS_CAPTION OR WS_SYSMENU OR WS_THICKFRAME OR WS_MINIMIZEBOX OR WS_MAXIMIZEBOX
+ = 00CF0000		      C WS_TILEDWINDOW                       equ WS_OVERLAPPEDWINDOW
+ = 80880000		      C WS_POPUPWINDOW                       equ WS_POPUP OR WS_BORDER OR WS_SYSMENU
+ = 40000000		      C WS_CHILDWINDOW                       equ WS_CHILD
+ = 00000001		      C WS_EX_DLGMODALFRAME                  equ 1h
+ = 00000004		      C WS_EX_NOPARENTNOTIFY                 equ 4h
+ = 00000008		      C WS_EX_TOPMOST                        equ 8h
+ = 00000010		      C WS_EX_ACCEPTFILES                    equ 10h
+ = 00000020		      C WS_EX_TRANSPARENT                    equ 20h
+ = 00000040		      C WS_EX_MDICHILD                       equ 00000040h
+ = 00000080		      C WS_EX_TOOLWINDOW                     equ 00000080h
+ = 00000100		      C WS_EX_WINDOWEDGE                     equ 00000100h
+ = 00000200		      C WS_EX_CLIENTEDGE                     equ 00000200h
+ = 00000400		      C WS_EX_CONTEXTHELP                    equ 00000400h
+ = 00001000		      C WS_EX_RIGHT                          equ 00001000h
+ = 00000000		      C WS_EX_LEFT                           equ 00000000h
+ = 00002000		      C WS_EX_RTLREADING                     equ 00002000h
+ = 00000000		      C WS_EX_LTRREADING                     equ 00000000h
+ = 00004000		      C WS_EX_LEFTSCROLLBAR                  equ 00004000h
+ = 00000000		      C WS_EX_RIGHTSCROLLBAR                 equ 00000000h
+ = 00010000		      C WS_EX_CONTROLPARENT                  equ 00010000h
+ = 00020000		      C WS_EX_STATICEDGE                     equ 00020000h
+ = 00040000		      C WS_EX_APPWINDOW                      equ 00040000h
+ = 00000300		      C WS_EX_OVERLAPPEDWINDOW               equ WS_EX_WINDOWEDGE OR WS_EX_CLIENTEDGE
+ = 00000188		      C WS_EX_PALETTEWINDOW                  equ WS_EX_WINDOWEDGE OR WS_EX_TOOLWINDOW OR WS_EX_TOPMOST
+			      C 
+ = 00000001		      C WS_EX_DLGMODALFRAME                  equ 1h
+ = 00000004		      C WS_EX_NOPARENTNOTIFY                 equ 4h
+ = 00000008		      C WS_EX_TOPMOST                        equ 8h
+ = 00000010		      C WS_EX_ACCEPTFILES                    equ 10h
+ = 00000020		      C WS_EX_TRANSPARENT                    equ 20h
+ = 00000040		      C WS_EX_MDICHILD                       equ 00000040h
+ = 00000080		      C WS_EX_TOOLWINDOW                     equ 00000080h
+ = 00000100		      C WS_EX_WINDOWEDGE                     equ 00000100h
+ = 00000200		      C WS_EX_CLIENTEDGE                     equ 00000200h
+ = 00000400		      C WS_EX_CONTEXTHELP                    equ 00000400h
+ = 00001000		      C WS_EX_RIGHT                          equ 00001000h
+ = 00000000		      C WS_EX_LEFT                           equ 00000000h
+ = 00002000		      C WS_EX_RTLREADING                     equ 00002000h
+ = 00000000		      C WS_EX_LTRREADING                     equ 00000000h
+ = 00004000		      C WS_EX_LEFTSCROLLBAR                  equ 00004000h
+ = 00000000		      C WS_EX_RIGHTSCROLLBAR                 equ 00000000h
+ = 00010000		      C WS_EX_CONTROLPARENT                  equ 00010000h
+ = 00020000		      C WS_EX_STATICEDGE                     equ 00020000h
+ = 00040000		      C WS_EX_APPWINDOW                      equ 00040000h
+ = 00000300		      C WS_EX_OVERLAPPEDWINDOW               equ WS_EX_WINDOWEDGE OR WS_EX_CLIENTEDGE
+ = 00000188		      C WS_EX_PALETTEWINDOW                  equ WS_EX_WINDOWEDGE OR WS_EX_TOOLWINDOW OR WS_EX_TOPMOST
+ = 02000000		      C WS_EX_COMPOSITED                     equ 02000000h
+ = 00000020		      C WS_EX_TRANSPARENT                    equ 20h
+			      C 
+ = 00000020		      C LF_FACESIZE                          equ 32
+			      C 
+ = 00000011		      C DEFAULT_GUI_FONT                     equ 17
+			      C 
+ = 00000190		      C FW_NORMAL                            equ 400
+ = 000002BC		      C FW_BOLD                              equ 700
+			      C 
+ = 00000028		      C VK_DOWN                              equ 28h
+ = 00000025		      C VK_LEFT                              equ 25h
+ = 00000027		      C VK_RIGHT                             equ 27h
+ = 00000026		      C VK_UP                                equ 26h
+			      C 
+ = 00000001		      C RDW_INVALIDATE                       equ 1h
+ = 00000002		      C RDW_INTERNALPAINT                    equ 2h
+ = 00000004		      C RDW_ERASE                            equ 4h
+ = 00000008		      C RDW_VALIDATE                         equ 8h
+			      C 
+ 00000008		      C POINT STRUCT
+ 00000000  00000000	      C   x  DWORD ?
+ 00000004  00000000	      C   y  DWORD ?
+			      C POINT ENDS
+			      C 
+ 00000030		      C WNDCLASSEX STRUCT
+ 00000000  00000000	      C   cbSize            DWORD ?
+ 00000004  00000000	      C   style             DWORD ?
+ 00000008  00000000	      C   lpfnWndProc       DWORD ?
+ 0000000C  00000000	      C   cbClsExtra        DWORD ?
+ 00000010  00000000	      C   cbWndExtra        DWORD ?
+ 00000014  00000000	      C   hInstance         DWORD ?
+ 00000018  00000000	      C   hIcon             DWORD ?
+ 0000001C  00000000	      C   hCursor           DWORD ?
+ 00000020  00000000	      C   hbrBackground     DWORD ?
+ 00000024  00000000	      C   lpszMenuName      DWORD ?
+ 00000028  00000000	      C   lpszClassName     DWORD ?
+ 0000002C  00000000	      C   hIconSm           DWORD ?
+			      C WNDCLASSEX ENDS
+			      C 
+ 0000001C		      C MSGSTRUCT STRUCT
+ 00000000  00000000	      C   hwnd      DWORD ?
+ 00000004  00000000	      C   message   DWORD ?
+ 00000008  00000000	      C   wParam    DWORD ?
+ 0000000C  00000000	      C   lParam    DWORD ?
+ 00000010  00000000	      C   time      DWORD ?
+ 00000014  00000000	      C   pt        POINT <>
+	   00000000
+			      C MSGSTRUCT ENDS
+			      C 
+ 00000010		      C RECT STRUCT
+ 00000000  00000000	      C   left    dd ?
+ 00000004  00000000	      C   top     dd ?
+ 00000008  00000000	      C   right   dd ?
+ 0000000C  00000000	      C   bottom  dd ?
+			      C RECT ENDS
+			      C 
+ 00000040		      C PAINTSTRUCT STRUCT
+ 00000000  00000000	      C   hdc           DWORD ?
+ 00000004  00000000	      C   fErase        DWORD ?
+ 00000008  00000000	      C   rcPaint       RECT <>
+	   00000000
+	   00000000
+	   00000000
+ 00000018  00000000	      C   fRestore      DWORD ?
+ 0000001C  00000000	      C   fIncUpdate    DWORD ?
+ 00000020  00000020 [	      C   rgbReserved   BYTE 32 dup(?)
+	    00
+	   ]
+			      C PAINTSTRUCT ENDS
+			      C 
+ 0000003C		      C LOGFONTA STRUCT
+ 00000000  00000000	      C   lfHeight          DWORD ?
+ 00000004  00000000	      C   lfWidth           DWORD ?
+ 00000008  00000000	      C   lfEscapement      DWORD ?
+ 0000000C  00000000	      C   lfOrientation     DWORD ?
+ 00000010  00000000	      C   lfWeight          DWORD ?
+ 00000014  00		      C   lfItalic          BYTE ?
+ 00000015  00		      C   lfUnderline       BYTE ?
+ 00000016  00		      C   lfStrikeOut       BYTE ?
+ 00000017  00		      C   lfCharSet         BYTE ?
+ 00000018  00		      C   lfOutPrecision    BYTE ?
+ 00000019  00		      C   lfClipPrecision   BYTE ?
+ 0000001A  00		      C   lfQuality         BYTE ?
+ 0000001B  00		      C   lfPitchAndFamily  BYTE ?
+ 0000001C  00000020 [	      C   lfFaceName        BYTE LF_FACESIZE dup(?)
+	    00
+	   ]
+			      C LOGFONTA ENDS
+			      C 
+				include WinApiProto.inc
+			      C ExitProcess         PROTO, dwExitCode:DWORD
+			      C MessageBoxA         PROTO, :DWORD,:DWORD,:DWORD,:DWORD
+			      C GetModuleHandleA    PROTO :DWORD
+			      C GetCommandLineA     PROTO
+			      C WinMain             PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C WndProc             PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C LoadIconA           PROTO :DWORD,:DWORD
+			      C LoadCursorA         PROTO :DWORD,:DWORD
+			      C RegisterClassExA    PROTO :DWORD
+			      C GetSystemMetrics    PROTO :DWORD
+			      C CreateWindowExA     PROTO :DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD
+			      C LoadMenuA           PROTO :DWORD,:DWORD
+			      C SetMenu             PROTO :DWORD,:DWORD
+			      C ShowWindow          PROTO :DWORD,:DWORD
+			      C UpdateWindow        PROTO :DWORD
+			      C GetMessageA         PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C TranslateMessage    PROTO :DWORD
+			      C DispatchMessageA    PROTO :DWORD
+			      C SendMessageA        PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C PostQuitMessage     PROTO :DWORD
+			      C DefWindowProcA      PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C BeginPaint          PROTO :DWORD,:DWORD
+			      C EndPaint            PROTO :DWORD,:DWORD
+			      C CreatePen           PROTO :DWORD,:DWORD,:DWORD
+			      C CreateBrushIndirect PROTO :DWORD
+			      C SelectObject        PROTO :DWORD,:DWORD
+			      C DeleteObject        PROTO :DWORD
+			      C FillRect            PROTO :DWORD,:DWORD,:DWORD
+			      C CreateSolidBrush    PROTO :DWORD
+			      C RoundRect           PROTO :DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD,:DWORD
+			      C SetTextColor        PROTO :DWORD,:DWORD
+			      C SetBkMode           PROTO :DWORD,:DWORD
+			      C DrawTextA           PROTO :DWORD,:DWORD,:DWORD,:DWORD,:DWORD
+			      C CreateFontIndirectA PROTO :DWORD
+			      C GetObjectA          PROTO :DWORD,:DWORD,:DWORD
+			      C SendMessageA        PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C RedrawWindow        PROTO :DWORD,:DWORD,:DWORD,:DWORD
+			      C GetTickCount        PROTO
+			      C 
+				
+				CalculateTileRect    PROTO :DWORD, :BYTE, :BYTE
+				CalculateTileRectPos PROTO :BYTE,  :DWORD
+				PaintProc            PROTO :DWORD, :DWORD
+				SwapTiles            PROTO :DWORD, :DWORD
+				ProcessArrow         PROTO :DWORD, :DWORD
+				ProcessPossibleWin   PROTO :DWORD
+				ProcessClick         PROTO :DWORD, :DWORD
+				
+ 00000000			.data
+				include AppConstants.inc
+ 00000000 46 69 66 74 65      C caption                 db "Fifteen game", 0
+	   65 6E 20 67 61
+	   6D 65 00
+ 0000000D 41 73 73 65 6D      C aboutText               db "Assembler, Pure & Simple", CR , LF , "Made by Artur Dvoretsky 2024", 0
+	   62 6C 65 72 2C
+	   20 50 75 72 65
+	   20 26 20 53 69
+	   6D 70 6C 65 0D
+	   0A 4D 61 64 65
+	   20 62 79 20 41
+	   72 74 75 72 20
+	   44 76 6F 72 65
+	   74 73 6B 79 20
+	   32 30 32 34 00
+ 00000044 50 6C 65 61 73      C exitConfirmationText    db "Please confirm exit", 0
+	   65 20 63 6F 6E
+	   66 69 72 6D 20
+	   65 78 69 74 00
+ 00000058 46 69 66 74 65      C szClassName             db "Fifteen_Class", 0
+	   65 6E 5F 43 6C
+	   61 73 73 00
+ 00000066 4D 6F 76 65 20      C howToText               db "Move tiles in grid to order them from 1 to 15", CR , LF , "To move a tile use arrow keys or click a tile.", 0
+	   74 69 6C 65 73
+	   20 69 6E 20 67
+	   72 69 64 20 74
+	   6F 20 6F 72 64
+	   65 72 20 74 68
+	   65 6D 20 66 72
+	   6F 6D 20 31 20
+	   74 6F 20 31 35
+	   0D 0A 54 6F 20
+	   6D 6F 76 65 20
+	   61 20 74 69 6C
+	   65 20 75 73 65
+	   20 61 72 72 6F
+	   77 20 6B 65 79
+	   73 20 6F 72 20
+	   63 6C 69 63 6B
+	   20 61 20 74 69
+	   6C 65 2E 00
+ 000000C4 44 6F 20 79 6F      C newGameConfirmationText db "Do you want to start a new game?", 0
+	   75 20 77 61 6E
+	   74 20 74 6F 20
+	   73 74 61 72 74
+	   20 61 20 6E 65
+	   77 20 67 61 6D
+	   65 3F 00
+ 000000E5 59 6F 75 20 77      C congatulationsText      db "You won. Congratulations!", 0
+	   6F 6E 2E 20 43
+	   6F 6E 67 72 61
+	   74 75 6C 61 74
+	   69 6F 6E 73 21
+	   00
+			      C 
+ 000000FF 00000028	      C lgfnt                   LOGFONTA <40, 32, 0, 0, FW_NORMAL, 0, 0, 0, 0, 0, 0, 0, 0, "Arial">
+	   00000020
+	   00000000
+	   00000000
+	   00000190 00 00
+	   00 00 00 00 00
+	   00 41 72 69 61
+	   6C
+	   0000001B [
+	    00
+	   ]
+			      C 
+ = 00000067		      C tileSize                equ 103
+ = 0000000C		      C tileMargin              equ 12
+ = 0000001A		      C tileBorderMargin        equ 26
+			      C 
+ = 00AECAA7		      C backgroundColor         equ 00aecaa7h
+ = 00A5FFFF		      C tileBackgroundColor     equ 00a5ffffh
+ = 00A0B89A		      C emptyTileColor          equ 00a0b89ah
+ = 00404040		      C tileTextColor           equ 00404040h
+			      C 
+ = 000001F4		      C windowClientSize        equ 500
+ = 00000208		      C windowWidth             equ 520
+ = 00000233		      C windowHeight            equ 563
+			      C 
+ = 00000014		      C tileRoundedEllipseSize  equ 20
+			      C 
+ = 00000030		      C asciiShift              equ 48
+			      C 
+ = 08088405		      C prndMagicNumber         equ 08088405H
+			      C 
+ = 00000064		      C initialSwapCount        equ 100
+			      C 
+				
+ 0000013B  00000010 [		tilesArray    db 16 dup (0)
+	    00
+	   ]
+ 0000014B 00000000		hInstance     dd 0
+ 0000014F 00000000		commandLine   dd 0
+ 00000153 00000000		hWnd          dd 0
+				
+ 00000000			.code
+ 00000000			start:
+				
+ 00000000  6A 00		    push NULL
+ 00000002  E8 00000000 E	    call GetModuleHandleA
+ 00000007  A3 0000014B R	    mov hInstance, eax
+				
+ 0000000C  E8 00000000 E	    call GetCommandLineA
+ 00000011  A3 0000014F R	    mov CommandLine, eax
+				
+ 00000016  6A 0A		    push SW_SHOWDEFAULT
+ 00000018  FF 35 0000014F R	    push CommandLine
+ 0000001E  6A 00		    push NULL
+ 00000020  FF 35 0000014B R	    push hInstance
+ 00000026  E8 00000006		    call WinMain
+				
+ 0000002B  50			    push eax
+ 0000002C  E8 00000000 E	    call ExitProcess
+				
+ 00000031			WinMain proc hInst :DWORD, hPrevInst :DWORD, CmdLine :DWORD, CmdShow :DWORD
+				
+				    LOCAL wc   :WNDCLASSEX
+				    LOCAL msg  :MSGSTRUCT
+				
+				    LOCAL Wwd  :DWORD
+				    LOCAL Wht  :DWORD
+				    LOCAL Wtx  :DWORD
+				    LOCAL Wty  :DWORD
+				
+ 00000037  E8 000004D0		    call InitTilesData
+				
+ 0000003C  C7 45 D0		    mov wc.cbSize,         sizeof WNDCLASSEX
+	   00000030
+ 00000043  C7 45 D4		    mov wc.style,          CS_BYTEALIGNWINDOW
+	   00002000
+ 0000004A  C7 45 D8		    mov wc.lpfnWndProc,    offset WndProc
+	   0000016F R
+ 00000051  C7 45 DC		    mov wc.cbClsExtra,     NULL
+	   00000000
+ 00000058  C7 45 E0		    mov wc.cbWndExtra,     NULL
+	   00000000
+ 0000005F  8B 45 08		    mov eax,               hInst
+ 00000062  89 45 E4		    mov wc.hInstance,      eax
+ 00000065  C7 45 F0		    mov wc.hbrBackground,  COLOR_BTNSHADOW
+	   00000010
+ 0000006C  C7 45 F4		    mov wc.lpszMenuName,   NULL
+	   00000000
+ 00000073  C7 45 F8		    mov wc.lpszClassName,  offset szClassName
+	   00000058 R
+				
+ 0000007A  68 000001F4		    push 500
+ 0000007F  FF 75 08		    push hInst
+ 00000082  E8 00000000 E	    call LoadIconA
+ 00000087  89 45 E8		    mov wc.hIcon, eax
+				    
+ 0000008A  68 00007F00		    push IDC_ARROW
+ 0000008F  6A 00		    push NULL
+ 00000091  E8 00000000 E	    call LoadCursorA
+ 00000096  89 45 EC		    mov wc.hCursor, eax
+ 00000099  C7 45 FC		    mov wc.hIconSm, 0
+	   00000000
+				
+ 000000A0  8D 45 D0		    lea eax, wc
+ 000000A3  50			    push eax
+ 000000A4  E8 00000000 E	    call RegisterClassExA
+				
+				    ; Centre window at following size
+				
+ 000000A9  C7 45 B0		    mov Wwd, windowWidth
+	   00000208
+ 000000B0  C7 45 AC		    mov Wht, windowHeight
+	   00000233
+				
+ 000000B7  6A 00		    push SM_CXSCREEN
+ 000000B9  E8 00000000 E	    call GetSystemMetrics
+				
+ 000000BE  50			    push eax
+ 000000BF  FF 75 B0		    push Wwd
+ 000000C2  E8 00000668		    call TopXY
+ 000000C7  89 45 A8		    mov Wtx, eax
+				
+ 000000CA  6A 01		    push SM_CYSCREEN
+ 000000CC  E8 00000000 E	    call GetSystemMetrics
+				
+ 000000D1  50			    push eax
+ 000000D2  FF 75 AC		    push Wht
+ 000000D5  E8 00000655		    call TopXY
+ 000000DA  89 45 A4		    mov Wty, eax
+				
+ 000000DD  6A 00		    push NULL
+ 000000DF  FF 75 08		    push hInst
+ 000000E2  6A 00		    push NULL
+ 000000E4  6A 00		    push NULL
+ 000000E6  FF 75 AC		    push Wht
+ 000000E9  FF 75 B0		    push Wwd
+ 000000EC  FF 75 A4		    push Wty
+ 000000EF  FF 75 A8		    push Wtx
+ 000000F2  68 00CA0000		    push WS_BORDER or WS_CAPTION or WS_SYSMENU or WS_MINIMIZEBOX
+ 000000F7  68 00000000 R	    push offset caption
+ 000000FC  68 00000058 R	    push offset szClassName
+ 00000101  68 02000300		    push WS_EX_OVERLAPPEDWINDOW or WS_EX_COMPOSITED ;magic word WS_EX_COMPOSITED to enable double buffering
+ 00000106  E8 00000000 E	    call CreateWindowExA
+				
+ 0000010B  A3 00000153 R	    mov hWnd,eax
+				
+ 00000110  68 00000258		    push 600
+ 00000115  FF 75 08		    push hInst
+ 00000118  E8 00000000 E	    call LoadMenuA
+				
+ 0000011D  50			    push eax
+ 0000011E  FF 35 00000153 R	    push hWnd
+ 00000124  E8 00000000 E	    call SetMenu
+				
+ 00000129  6A 01		    push SW_SHOWNORMAL
+ 0000012B  FF 35 00000153 R	    push hWnd
+ 00000131  E8 00000000 E	    call ShowWindow
+				
+ 00000136  FF 35 00000153 R	    push hWnd
+ 0000013C  E8 00000000 E	    call UpdateWindow
+				
+				    ; Loop until PostQuitMessage is sent
+				    .WHILE TRUE
+				    invoke GetMessageA, ADDR msg, NULL, 0, 0
+				    .BREAK .IF (!eax)
+				        invoke TranslateMessage, ADDR msg
+				        invoke DispatchMessageA, ADDR msg
+				    .ENDW
+				
+ 00000168  8B 45 BC		    mov eax, msg.wParam
+				    ret
+				
+ 0000016F			WinMain endp
+Main.asm(144) : warning A6004:procedure argument or local not referenced : hPrevInst
+Main.asm(144) : warning A6004:procedure argument or local not referenced : CmdLine
+Main.asm(144) : warning A6004:procedure argument or local not referenced : CmdShow
+				
+ 0000016F			WndProc proc hWin :DWORD, uMsg :DWORD, wParam :DWORD, lParam :DWORD
+				
+				    LOCAL Ps     :PAINTSTRUCT
+				    LOCAL hDC    :DWORD
+				
+				    .IF uMsg == WM_COMMAND
+				
+				        .IF wParam == 1000
+				            invoke SendMessageA, hwin, WM_SYSCOMMAND, SC_CLOSE, NULL
+				        .ENDIF
+				
+				        .IF wParam == 1100
+				            invoke MessageBoxA, hwin, ADDR newGameConfirmationText, ADDR caption, MB_YESNO
+				            .IF eax == IDYES
+ 000001C1  E8 00000346		                call InitTilesData
+				            .ELSEIF eax == IDNO
+ 000001CD  33 C0		                xor eax, eax
+				                ret
+				            .ENDIF
+				        .ENDIF
+				
+				        .IF wParam == 1800
+				            invoke MessageBoxA, hwin, ADDR howToText, ADDR caption, MB_OK
+				        .ENDIF
+				
+				        .IF wParam == 1900
+				            invoke MessageBoxA, hwin, ADDR aboutText, ADDR caption, MB_OK
+				        .ENDIF
+				
+				    .ENDIF
+				
+				    .IF uMsg == WM_KEYDOWN
+				        .if wParam == VK_LEFT
+				            invoke ProcessArrow, hWin, wParam
+				        .elseif wParam == VK_RIGHT
+				            invoke ProcessArrow, hWin, wParam
+				         .elseif wParam == VK_UP
+				            invoke ProcessArrow, hWin, wParam
+				         .elseif wParam == VK_DOWN
+				            invoke ProcessArrow, hWin, wParam
+				        .endif
+				    .ENDIF
+				
+				    .IF uMsg == WM_LBUTTONUP
+				        invoke ProcessClick, hWin, lParam
+				    .ENDIF
+				
+				    .IF uMsg == WM_PAINT
+				        invoke BeginPaint, hWin, ADDR Ps
+ 00000286  89 45 BC		          mov hDC, eax
+				          invoke PaintProc, hWin, hDC
+				        invoke EndPaint, hWin, ADDR Ps
+				    .ENDIF
+				
+				    .IF uMsg == WM_CLOSE
+				        invoke MessageBoxA, hwin, ADDR exitConfirmationText, ADDR caption, MB_YESNO
+				        .IF eax == IDNO
+ 000002BF  33 C0		            xor eax, eax
+				            ret
+				        .ENDIF
+				    .ENDIF
+				
+				    .IF uMsg == WM_DESTROY
+				        invoke PostQuitMessage, NULL
+ 000002D2  33 C0		        xor eax, eax
+				        ret
+				    .ENDIF
+				
+				    invoke DefWindowProcA, hWin, uMsg, wParam, lParam
+				
+				    ret
+				
+ 000002ED			WndProc endp
+				
+ 000002ED			PaintProc proc hWin:DWORD, hDC:DWORD
+				
+				    LOCAL Rct       : RECT
+				    LOCAL hBrush    : DWORD
+				    LOCAL hor       : byte
+				    LOCAL vert      : byte
+				    LOCAL rectLeft, rectTop, rectRight, rectBottom : DWORD
+				    LOCAL buffer[3] : BYTE
+				    LOCAL hFont:DWORD
+				
+				    invoke CreateSolidBrush, backgroundColor 
+ 000002FD  89 45 EC		    mov hBrush, eax
+				    invoke SelectObject, hDC, hBrush
+				
+ 0000030B  C7 45 F0		    mov Rct.left, 0
+	   00000000
+ 00000312  C7 45 F4		    mov Rct.top, 0
+	   00000000
+ 00000319  C7 45 F8		    mov Rct.right, windowClientSize
+	   000001F4
+ 00000320  C7 45 FC		    mov Rct.bottom, windowClientSize
+	   000001F4
+				    invoke FillRect, hDC, ADDR Rct, hBrush
+				    invoke DeleteObject, hBrush
+				
+				    invoke CreateSolidBrush, tileBackgroundColor 
+ 00000348  89 45 EC		    mov hBrush, eax
+				    invoke SelectObject, hDC, hBrush
+				
+				    ;fill tiles with background color
+ 00000356  C6 45 EA 00		    mov vert, 0
+				    .WHILE vert < 4
+ 0000035C  C6 45 EB 00		        mov hor, 0
+				        .WHILE hor < 4
+				            
+				            invoke CalculateTileRect, ADDR Rct, hor, vert
+				            invoke RoundRect, hDC, Rct.left, Rct.top, Rct.right, Rct.bottom, tileRoundedEllipseSize, tileRoundedEllipseSize
+				            
+ 0000038B  FE 45 EB		        inc hor
+				        .ENDW
+ 00000394  FE 45 EA		        inc vert
+				    .ENDW
+				
+				    invoke DeleteObject, hBrush
+				
+				    ;draw digits and empty tile
+ 000003A5  C6 45 EA 00		    mov vert, 0
+				    .WHILE vert < 4
+ 000003AE  C6 45 EB 00		        mov hor, 0
+				        .WHILE hor < 4
+				            
+ 000003B7  B8 00000004		            mov eax, 4
+ 000003BC  F6 65 EA		            mul vert
+ 000003BF  02 45 EB		            add al, hor
+				            
+ 000003C2  8A 98 0000013B R	            mov bl, [tilesArray+eax]
+				
+				            invoke CalculateTileRect, ADDR Rct, hor, vert
+				
+				            .IF bl == 0
+				                ;fill an empty tile with background color
+				                invoke CreateSolidBrush, emptyTileColor
+ 000003E7  89 45 EC		                mov hBrush, eax
+				                invoke SelectObject, hDC, hBrush
+				                invoke RoundRect, hDC, Rct.left, Rct.top, Rct.right, Rct.bottom, tileRoundedEllipseSize, tileRoundedEllipseSize
+				                invoke DeleteObject, hBrush
+				            .ELSEIF
+				                ;draw a number
+				
+ 00000417  C6 45 D6 00		                mov [buffer+1], 0
+ 0000041B  C6 45 D7 00		                mov [buffer+2], 0
+				
+				               .IF bl < 10
+ 00000424  80 C3 30		                    add bl, asciiShift
+ 00000427  88 5D D5		                    mov [buffer], bl
+ 0000042A  80 EB 30		                    sub bl, asciiShift
+				               .ELSEIF bl > 9
+ 00000434  B0 30		                    mov al, asciiShift
+ 00000436  FE C0		                    inc al
+ 00000438  88 45 D5		                    mov [buffer], al
+				
+ 0000043B  66| 33 C0		                    xor ax, ax
+ 0000043E  8A C3		                    mov al, bl
+ 00000440  B1 0A		                    mov cl, 10
+ 00000442  F6 F1		                    div cl
+ 00000444  80 C4 30		                    add ah, asciiShift
+ 00000447  88 65 D6		                    mov [buffer+1], ah
+				               .ENDIF
+				
+				                invoke CreateFontIndirectA, ADDR lgfnt
+ 00000454  89 45 D0		                mov hFont, eax
+				                invoke SelectObject, hDC, hFont
+				
+				                invoke SetTextColor, hDC, tileTextColor 
+				                invoke SetBkMode, hDC, TRANSPARENT
+				                invoke DrawTextA, hDC, ADDR buffer, -1, ADDR Rct, DT_CENTER or DT_VCENTER or DT_SINGLELINE 
+				
+				                invoke DeleteObject, hFont
+				            .ENDIF
+				
+ 00000495  FE 45 EB		        inc hor
+				        .ENDW
+ 000004A2  FE 45 EA		        inc vert
+				    .ENDW
+				
+				    ret
+				
+ 000004B3			PaintProc endp
+Main.asm(323) : warning A6004:procedure argument or local not referenced : hWin
+Main.asm(323) : warning A6004:procedure argument or local not referenced : rectLeft
+Main.asm(323) : warning A6004:procedure argument or local not referenced : rectTop
+Main.asm(323) : warning A6004:procedure argument or local not referenced : rectRight
+Main.asm(323) : warning A6004:procedure argument or local not referenced : rectBottom
+				
+ 000004B3			CalculateTileRect proc rct :DWORD, hor:BYTE, vert:BYTE
+				
+ 000004B6  8B 55 08		    mov edx, rct
+				
+				    invoke CalculateTileRectPos, hor, 0
+ 000004C4  89 02		    mov (RECT PTR [edx]).left, eax
+				
+				    invoke CalculateTileRectPos, hor, tileSize
+ 000004D1  89 42 08		    mov (RECT PTR [edx]).right, eax
+				
+				    invoke CalculateTileRectPos, vert, 0
+ 000004DF  89 42 04		    mov (RECT PTR [edx]).top, eax
+				
+				    invoke CalculateTileRectPos, vert, tileSize
+ 000004ED  89 42 0C		    mov (RECT PTR [edx]).bottom, eax
+				
+				    ret
+ 000004F4			CalculateTileRect endp
+				
+ 000004F4			CalculateTileRectPos proc tilePosition:byte, additionalTileSize:DWORD
+				    
+ 000004F7  B8 00000067		    mov eax, tileSize
+ 000004FC  83 C0 0C		    add eax, tileMargin
+ 000004FF  F6 65 08		    mul tilePosition
+ 00000502  83 C0 1A		    add eax, tileBorderMargin
+ 00000505  03 45 0C		    add eax, additionalTileSize
+				    
+				    ret
+				    
+ 0000050C			CalculateTileRectPos endp
+				
+ 0000050C			InitTilesData proc
+				
+				    local randSeed : DWORD
+				
+				    invoke GetTickCount
+ 00000517  89 45 FC		    mov randSeed, eax
+				
+ 0000051A  33 C0		    xor eax, eax
+ 0000051C  33 DB		    xor ebx, ebx
+				
+				    .WHILE eax < 16
+ 00000520  8A D8		        mov bl, al
+ 00000522  FE C3		        inc bl
+ 00000524  88 98 0000013B R	        mov [tilesArray+eax], bl
+ 0000052A  40			        inc eax
+				    .ENDW
+				
+ 00000530  C6 05 0000014A R	    mov [tilesArray+15], 0
+	   00
+				
+ 00000537  33 DB		    xor ebx, ebx
+				    .WHILE ebx < initialSwapCount
+				        
+ 0000053B  B8 00000004		        mov eax, 4
+ 00000540  52			        push edx
+ 00000541  69 55 FC		        imul edx, randSeed, prndMagicNumber
+	   08088405
+ 00000548  42			        inc edx
+ 00000549  89 55 FC		        mov randSeed, edx
+ 0000054C  F7 E2		        mul edx
+ 0000054E  8B C2		        mov eax, edx
+ 00000550  5A			        pop edx
+				
+ 00000551  04 25		        add al, VK_LEFT
+ 00000553  53			        push ebx
+				        invoke ProcessArrow, NULL, al
+ 00000564  5B			        pop ebx
+				
+ 00000565  43			        inc ebx
+				    .ENDW
+				
+				    ret
+				
+ 0000056D			InitTilesData endp
+				
+ 0000056D			ProcessPossibleWin proc hWin:DWORD
+				
+ 00000570  33 C0		    xor eax, eax
+ 00000572  33 DB		    xor ebx, ebx
+				    
+				    .WHILE eax < 15
+ 00000576  8A 98 0000013B R	        mov bl, [tilesArray+eax]
+ 0000057C  FE CB		        dec bl
+ 0000057E  3B C3		        cmp eax, ebx
+ 00000580  75 1F		        jne pass
+ 00000582  40			        inc eax
+				    .ENDW
+				        
+				    invoke MessageBoxA, hwin, ADDR congatulationsText, ADDR caption, MB_OK
+ 0000059C  E8 FFFFFF6B		    call InitTilesData
+				
+ 000005A1			    pass:
+				    ret
+				
+ 000005A5			ProcessPossibleWin endp
+				
+ 000005A5			ProcessArrow proc hWin:DWORD, key:DWORD
+				
+ 000005A8  E8 00000173		    call FindEmptyTileIndex
+				
+				    .IF key == VK_UP
+ 000005B3  83 F8 0C		        cmp eax, 12
+ 000005B6  77 72		        ja pass
+				
+				        ;when tile goes up, new empty tile index (ETI) will be ETI+4,
+ 000005B8  8B D8		        mov ebx, eax
+ 000005BA  83 C3 04		        add ebx, 4
+				    .ENDIF
+				
+				    .IF key == VK_DOWN
+ 000005C3  83 F8 04		        cmp eax, 4
+ 000005C6  72 62		        jb pass
+				
+				        ;when tile goes down, new empty tile index (ETI) will be ETI-4,
+ 000005C8  8B D8		        mov ebx, eax
+ 000005CA  83 EB 04		        sub ebx, 4
+				    .ENDIF
+				
+				    .IF key == VK_RIGHT
+				        ;empty tile shouldnt be on 0, 4, 8, 12 indexes
+ 000005D3  83 F8 00		        cmp eax, 0
+ 000005D6  74 52		        je pass
+ 000005D8  83 F8 04		        cmp eax, 4
+ 000005DB  74 4D		        je pass
+ 000005DD  83 F8 08		        cmp eax, 8
+ 000005E0  74 48		        je pass
+ 000005E2  83 F8 0C		        cmp eax, 12
+ 000005E5  74 43		        je pass
+				
+				        ;when tile goes right, new empty tile index (ETI) will be ETI-1,
+ 000005E7  8B D8		        mov ebx, eax
+ 000005E9  4B			        dec ebx
+				    .ENDIF
+				
+				    .IF key == VK_LEFT
+				        ;empty tile shouldnt be on 3, 7, 11, 15 indexes
+ 000005F0  83 F8 03		        cmp eax, 3
+ 000005F3  74 35		        je pass
+ 000005F5  83 F8 07		        cmp eax, 7
+ 000005F8  74 30		        je pass
+ 000005FA  83 F8 0B		        cmp eax, 11
+ 000005FD  74 2B		        je pass
+ 000005FF  83 F8 0F		        cmp eax, 15
+ 00000602  74 26		        je pass
+				
+				        ;when tile goes left, new empty tile index (ETI) will be ETI+1,
+ 00000604  8B D8		        mov ebx, eax
+ 00000606  43			        inc ebx
+				    .ENDIF
+				
+				    invoke SwapTiles, eax, ebx
+				    .IF hWin != NULL ;little trick to simplify initial random data
+				        invoke RedrawWindow, hWin, NULL, NULL, RDW_INVALIDATE
+				        invoke ProcessPossibleWin, hWin
+				    .ENDIF
+				
+ 0000062A			    pass:
+				    ret
+ 0000062E			ProcessArrow endp
+				
+ 0000062E			ProcessClick proc hWin:DWORD, lParam:DWORD
+				        
+				    local hor : byte
+				    local vert : byte
+				    local index : byte
+				    local rct : RECT
+				
+ 00000634  0F BF 5D 0C		    movsx ebx, WORD PTR [ebp+12] ; x coordinate
+ 00000638  0F BF 4D 0E		    movsx ecx, WORD PTR [ebp+14] ; y coordinate
+				
+ 0000063C  C6 45 FE 00		    mov vert, 0
+				    .WHILE vert < 4
+ 00000645  C6 45 FF 00		        mov hor, 0
+				        .WHILE hor < 4
+				            
+				            invoke CalculateTileRect, ADDR Rct, hor, vert
+				            
+ 0000065F  3B 5D EC		            cmp ebx, Rct.left
+ 00000662  72 7E		            jb next
+ 00000664  3B 5D F4		            cmp ebx, Rct.right
+ 00000667  77 79		            ja next
+ 00000669  3B 4D F0		            cmp ecx, Rct.top
+ 0000066C  72 74		            jb next
+ 0000066E  3B 4D F8		            cmp ecx, Rct.bottom
+ 00000671  77 6F		            ja next
+				
+ 00000673  B8 00000004		            mov eax, 4
+ 00000678  F6 65 FE		            mul vert
+ 0000067B  02 45 FF		            add al, hor
+ 0000067E  88 45 FD		            mov index, al
+				
+ 00000681  8A 98 0000013B R	            mov bl, [tilesArray+eax]
+				            .IF bl != 0
+				                
+				                ; the idea is that tile can be moved only if there is a particular diff between its index and empty tile index
+				                ; -1, +1 ,-4, +4 for different directions, similar to ProcessArrow proc
+ 0000068B  E8 00000090		                call FindEmptyTileIndex
+				
+				                .IF index > al
+ 00000695  28 45 FD		                    sub index, al
+				                    .IF index == 1
+				                        invoke ProcessArrow, hWin, VK_LEFT
+				                    .ELSEIF index == 4
+				                        invoke ProcessArrow, hWin, VK_UP
+				                    .ENDIF
+				                .ELSEIF index < al
+ 000006C1  2A 45 FD		                    sub al, index
+				                    .IF al == 1
+				                        invoke ProcessArrow, hWin, VK_RIGHT
+				                    .ELSEIF al == 4
+				                        invoke ProcessArrow, hWin, VK_DOWN
+				                    .ENDIF
+				                .ENDIF
+				                
+				            .ENDIF
+				
+ 000006E2			        next:
+				
+ 000006E2  FE 45 FF		        inc hor
+				        .ENDW
+ 000006EF  FE 45 FE		        inc vert
+				    .ENDW
+				
+				    ret
+ 00000700			ProcessClick endp
+Main.asm(548) : warning A6004:procedure argument or local not referenced : lParam
+				
+ 00000700			SwapTiles proc oldIndex:DWORD, newIndex:DWORD
+				
+ 00000703  8B 45 08		    mov eax, oldIndex
+ 00000706  8B 5D 0C		    mov ebx, newIndex
+				
+ 00000709  8A 8B 0000013B R	    mov cl, [tilesArray+ebx]
+ 0000070F  88 88 0000013B R	    mov [tilesArray+eax], cl
+ 00000715  C6 83 0000013B R	    mov [tilesArray+ebx], 0
+	   00
+				    
+				    ret
+				    
+ 00000720			SwapTiles endp
+				
+ 00000720			FindEmptyTileIndex proc
+				
+ 00000720  33 C0		    xor eax, eax
+				
+				    .WHILE [tilesArray+eax] != 0
+ 00000724  40			        inc eax
+				    .ENDW
+				
+ 0000072E  C3			    ret
+				
+ 0000072F			FindEmptyTileIndex endp
+				
+ 0000072F			TopXY proc wDim:DWORD, sDim:DWORD
+				
+ 00000732  D1 6D 0C		    shr sDim, 1      ; divide screen dimension by 2
+ 00000735  D1 6D 08		    shr wDim, 1      ; divide window dimension by 2
+ 00000738  8B 45 08		    mov eax, wDim    ; copy window dimension into eax
+ 0000073B  29 45 0C		    sub sDim, eax    ; sub half win dimension from half screen dimension
+				
+ 0000073E  8B 45 0C		    mov eax, sDim
+				    ret
+				
+ 00000745			TopXY endp
+				
+				END start
+Microsoft (R) Macro Assembler Version 14.41.34120.0	    11/05/24 14:00:15
+Main.asm						     Symbols 2 - 1
+
+
+
+
+Structures and Unions:
+
+                N a m e                  Size
+                                         Offset      Type
+
+LOGFONTA . . . . . . . . . . . .	 0000003C
+  lfHeight . . . . . . . . . . .	 00000000	 DWord
+  lfWidth  . . . . . . . . . . .	 00000004	 DWord
+  lfEscapement . . . . . . . . .	 00000008	 DWord
+  lfOrientation  . . . . . . . .	 0000000C	 DWord
+  lfWeight . . . . . . . . . . .	 00000010	 DWord
+  lfItalic . . . . . . . . . . .	 00000014	 Byte
+  lfUnderline  . . . . . . . . .	 00000015	 Byte
+  lfStrikeOut  . . . . . . . . .	 00000016	 Byte
+  lfCharSet  . . . . . . . . . .	 00000017	 Byte
+  lfOutPrecision . . . . . . . .	 00000018	 Byte
+  lfClipPrecision  . . . . . . .	 00000019	 Byte
+  lfQuality  . . . . . . . . . .	 0000001A	 Byte
+  lfPitchAndFamily . . . . . . .	 0000001B	 Byte
+  lfFaceName . . . . . . . . . .	 0000001C	 Byte
+MSGSTRUCT  . . . . . . . . . . .	 0000001C
+  hwnd . . . . . . . . . . . . .	 00000000	 DWord
+  message  . . . . . . . . . . .	 00000004	 DWord
+  wParam . . . . . . . . . . . .	 00000008	 DWord
+  lParam . . . . . . . . . . . .	 0000000C	 DWord
+  time . . . . . . . . . . . . .	 00000010	 DWord
+  pt . . . . . . . . . . . . . .	 00000014	 QWord
+PAINTSTRUCT  . . . . . . . . . .	 00000040
+  hdc  . . . . . . . . . . . . .	 00000000	 DWord
+  fErase . . . . . . . . . . . .	 00000004	 DWord
+  rcPaint  . . . . . . . . . . .	 00000008	 XmmWord
+  fRestore . . . . . . . . . . .	 00000018	 DWord
+  fIncUpdate . . . . . . . . . .	 0000001C	 DWord
+  rgbReserved  . . . . . . . . .	 00000020	 Byte
+POINT  . . . . . . . . . . . . .	 00000008
+  x  . . . . . . . . . . . . . .	 00000000	 DWord
+  y  . . . . . . . . . . . . . .	 00000004	 DWord
+RECT . . . . . . . . . . . . . .	 00000010
+  left . . . . . . . . . . . . .	 00000000	 DWord
+  top  . . . . . . . . . . . . .	 00000004	 DWord
+  right  . . . . . . . . . . . .	 00000008	 DWord
+  bottom . . . . . . . . . . . .	 0000000C	 DWord
+WNDCLASSEX . . . . . . . . . . .	 00000030
+  cbSize . . . . . . . . . . . .	 00000000	 DWord
+  style  . . . . . . . . . . . .	 00000004	 DWord
+  lpfnWndProc  . . . . . . . . .	 00000008	 DWord
+  cbClsExtra . . . . . . . . . .	 0000000C	 DWord
+  cbWndExtra . . . . . . . . . .	 00000010	 DWord
+  hInstance  . . . . . . . . . .	 00000014	 DWord
+  hIcon  . . . . . . . . . . . .	 00000018	 DWord
+  hCursor  . . . . . . . . . . .	 0000001C	 DWord
+  hbrBackground  . . . . . . . .	 00000020	 DWord
+  lpszMenuName . . . . . . . . .	 00000024	 DWord
+  lpszClassName  . . . . . . . .	 00000028	 DWord
+  hIconSm  . . . . . . . . . . .	 0000002C	 DWord
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 DWord	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000157 DWord	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 00000745 DWord	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+BeginPaint . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+CalculateTileRectPos . . . . . .	P Near	 000004F4 _TEXT	Length= 00000018 Public STDCALL
+  tilePosition . . . . . . . . .	Byte	 bp + 00000008
+  additionalTileSize . . . . . .	DWord	 bp + 0000000C
+CalculateTileRect  . . . . . . .	P Near	 000004B3 _TEXT	Length= 00000041 Public STDCALL
+  rct  . . . . . . . . . . . . .	DWord	 bp + 00000008
+  hor  . . . . . . . . . . . . .	Byte	 bp + 0000000C
+  vert . . . . . . . . . . . . .	Byte	 bp + 00000010
+CreateBrushIndirect  . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+CreateFontIndirectA  . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+CreatePen  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+CreateSolidBrush . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+CreateWindowExA  . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+DefWindowProcA . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+DeleteObject . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+DispatchMessageA . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+DrawTextA  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+EndPaint . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+FillRect . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+FindEmptyTileIndex . . . . . . .	P Near	 00000720 _TEXT	Length= 0000000F Public STDCALL
+GetCommandLineA  . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetMessageA  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetModuleHandleA . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetObjectA . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetSystemMetrics . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+GetTickCount . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+InitTilesData  . . . . . . . . .	P Near	 0000050C _TEXT	Length= 00000061 Public STDCALL
+  randSeed . . . . . . . . . . .	DWord	 bp - 00000004
+LoadCursorA  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+LoadIconA  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+LoadMenuA  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+MessageBoxA  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+PaintProc  . . . . . . . . . . .	P Near	 000002ED _TEXT	Length= 000001C6 Public STDCALL
+  hWin . . . . . . . . . . . . .	DWord	 bp + 00000008
+  hDC  . . . . . . . . . . . . .	DWord	 bp + 0000000C
+  Rct  . . . . . . . . . . . . .	XmmWord	 bp - 00000010
+  hBrush . . . . . . . . . . . .	DWord	 bp - 00000014
+  hor  . . . . . . . . . . . . .	Byte	 bp - 00000015
+  vert . . . . . . . . . . . . .	Byte	 bp - 00000016
+  rectLeft . . . . . . . . . . .	DWord	 bp - 0000001C
+  rectTop  . . . . . . . . . . .	DWord	 bp - 00000020
+  rectRight  . . . . . . . . . .	DWord	 bp - 00000024
+  rectBottom . . . . . . . . . .	DWord	 bp - 00000028
+  buffer . . . . . . . . . . . .	Byte	 bp - 0000002B
+  hFont  . . . . . . . . . . . .	DWord	 bp - 00000030
+PostQuitMessage  . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+ProcessArrow . . . . . . . . . .	P Near	 000005A5 _TEXT	Length= 00000089 Public STDCALL
+  hWin . . . . . . . . . . . . .	DWord	 bp + 00000008
+  key  . . . . . . . . . . . . .	DWord	 bp + 0000000C
+  pass . . . . . . . . . . . . .	L Near	 0000062A _TEXT	
+ProcessClick . . . . . . . . . .	P Near	 0000062E _TEXT	Length= 000000D2 Public STDCALL
+  hWin . . . . . . . . . . . . .	DWord	 bp + 00000008
+  lParam . . . . . . . . . . . .	DWord	 bp + 0000000C
+  hor  . . . . . . . . . . . . .	Byte	 bp - 00000001
+  vert . . . . . . . . . . . . .	Byte	 bp - 00000002
+  index  . . . . . . . . . . . .	Byte	 bp - 00000003
+  rct  . . . . . . . . . . . . .	XmmWord	 bp - 00000014
+  next . . . . . . . . . . . . .	L Near	 000006E2 _TEXT	
+ProcessPossibleWin . . . . . . .	P Near	 0000056D _TEXT	Length= 00000038 Public STDCALL
+  hWin . . . . . . . . . . . . .	DWord	 bp + 00000008
+  pass . . . . . . . . . . . . .	L Near	 000005A1 _TEXT	
+RedrawWindow . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+RegisterClassExA . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+RoundRect  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SelectObject . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SendMessageA . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SetBkMode  . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SetMenu  . . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SetTextColor . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+ShowWindow . . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+SwapTiles  . . . . . . . . . . .	P Near	 00000700 _TEXT	Length= 00000020 Public STDCALL
+  oldIndex . . . . . . . . . . .	DWord	 bp + 00000008
+  newIndex . . . . . . . . . . .	DWord	 bp + 0000000C
+TopXY  . . . . . . . . . . . . .	P Near	 0000072F _TEXT	Length= 00000016 Public STDCALL
+  wDim . . . . . . . . . . . . .	DWord	 bp + 00000008
+  sDim . . . . . . . . . . . . .	DWord	 bp + 0000000C
+TranslateMessage . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+UpdateWindow . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+WinMain  . . . . . . . . . . . .	P Near	 00000031 _TEXT	Length= 0000013E Public STDCALL
+  hInst  . . . . . . . . . . . .	DWord	 bp + 00000008
+  hPrevInst  . . . . . . . . . .	DWord	 bp + 0000000C
+  CmdLine  . . . . . . . . . . .	DWord	 bp + 00000010
+  CmdShow  . . . . . . . . . . .	DWord	 bp + 00000014
+  wc . . . . . . . . . . . . . .		 bp - 00000030
+  msg  . . . . . . . . . . . . .		 bp - 0000004C
+  Wwd  . . . . . . . . . . . . .	DWord	 bp - 00000050
+  Wht  . . . . . . . . . . . . .	DWord	 bp - 00000054
+  Wtx  . . . . . . . . . . . . .	DWord	 bp - 00000058
+  Wty  . . . . . . . . . . . . .	DWord	 bp - 0000005C
+WndProc  . . . . . . . . . . . .	P Near	 0000016F _TEXT	Length= 0000017E Public STDCALL
+  hWin . . . . . . . . . . . . .	DWord	 bp + 00000008
+  uMsg . . . . . . . . . . . . .	DWord	 bp + 0000000C
+  wParam . . . . . . . . . . . .	DWord	 bp + 00000010
+  lParam . . . . . . . . . . . .	DWord	 bp + 00000014
+  Ps . . . . . . . . . . . . . .	ZmmWord	 bp - 00000040
+  hDC  . . . . . . . . . . . . .	DWord	 bp - 00000044
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+COLOR_BTNFACE  . . . . . . . . .	Number	 0000000Fh   
+COLOR_BTNSHADOW  . . . . . . . .	Number	 00000010h   
+CR . . . . . . . . . . . . . . .	Number	 0000000Dh   
+CS_BYTEALIGNWINDOW . . . . . . .	Number	 00002000h   
+CS_HREDRAW . . . . . . . . . . .	Number	 00000002h   
+CS_VREDRAW . . . . . . . . . . .	Number	 00000001h   
+DEFAULT_GUI_FONT . . . . . . . .	Number	 00000011h   
+DT_CENTER  . . . . . . . . . . .	Number	 00000001h   
+DT_SINGLELINE  . . . . . . . . .	Number	 00000020h   
+DT_VCENTER . . . . . . . . . . .	Number	 00000004h   
+FALSE  . . . . . . . . . . . . .	Number	 00000000h   
+FW_BOLD  . . . . . . . . . . . .	Number	 000002BCh   
+FW_NORMAL  . . . . . . . . . . .	Number	 00000190h   
+IDC_ARROW  . . . . . . . . . . .	Number	 00007F00h   
+IDNO . . . . . . . . . . . . . .	Number	 00000007h   
+IDYES  . . . . . . . . . . . . .	Number	 00000006h   
+LF_FACESIZE  . . . . . . . . . .	Number	 00000020h   
+LF . . . . . . . . . . . . . . .	Number	 0000000Ah   
+MB_ICONEXCLAMATION . . . . . . .	Number	 00000030h   
+MB_OK  . . . . . . . . . . . . .	Number	 00000000h   
+MB_YESNO . . . . . . . . . . . .	Number	 00000004h   
+NULL . . . . . . . . . . . . . .	Number	 00000000h   
+OPAQUE . . . . . . . . . . . . .	Number	 00000002h   
+RDW_ERASE  . . . . . . . . . . .	Number	 00000004h   
+RDW_INTERNALPAINT  . . . . . . .	Number	 00000002h   
+RDW_INVALIDATE . . . . . . . . .	Number	 00000001h   
+RDW_VALIDATE . . . . . . . . . .	Number	 00000008h   
+SC_CLOSE . . . . . . . . . . . .	Number	 0000F060h   
+SM_CXSCREEN  . . . . . . . . . .	Number	 00000000h   
+SM_CYSCREEN  . . . . . . . . . .	Number	 00000001h   
+SW_SHOWDEFAULT . . . . . . . . .	Number	 0000000Ah   
+SW_SHOWNORMAL  . . . . . . . . .	Number	 00000001h   
+TRANSPARENT  . . . . . . . . . .	Number	 00000001h   
+TRUE . . . . . . . . . . . . . .	Number	 00000001h   
+VK_DOWN  . . . . . . . . . . . .	Number	 00000028h   
+VK_LEFT  . . . . . . . . . . . .	Number	 00000025h   
+VK_RIGHT . . . . . . . . . . . .	Number	 00000027h   
+VK_UP  . . . . . . . . . . . . .	Number	 00000026h   
+WM_CLOSE . . . . . . . . . . . .	Number	 00000010h   
+WM_COMMAND . . . . . . . . . . .	Number	 00000111h   
+WM_DESTROY . . . . . . . . . . .	Number	 00000002h   
+WM_KEYDOWN . . . . . . . . . . .	Number	 00000100h   
+WM_KEYUP . . . . . . . . . . . .	Number	 00000101h   
+WM_LBUTTONDBLCLK . . . . . . . .	Number	 00000203h   
+WM_LBUTTONDOWN . . . . . . . . .	Number	 00000201h   
+WM_LBUTTONUP . . . . . . . . . .	Number	 00000202h   
+WM_PAINT . . . . . . . . . . . .	Number	 0000000Fh   
+WM_SYSCOMMAND  . . . . . . . . .	Number	 00000112h   
+WS_BORDER  . . . . . . . . . . .	Number	 00800000h   
+WS_CAPTION . . . . . . . . . . .	Number	 00C00000h   
+WS_CHILDWINDOW . . . . . . . . .	Number	 40000000h   
+WS_CHILD . . . . . . . . . . . .	Number	 40000000h   
+WS_CLIPCHILDREN  . . . . . . . .	Number	 02000000h   
+WS_CLIPSIBLINGS  . . . . . . . .	Number	 04000000h   
+WS_DISABLED  . . . . . . . . . .	Number	 08000000h   
+WS_DLGFRAME  . . . . . . . . . .	Number	 00400000h   
+WS_EX_ACCEPTFILES  . . . . . . .	Number	 00000010h   
+WS_EX_APPWINDOW  . . . . . . . .	Number	 00040000h   
+WS_EX_CLIENTEDGE . . . . . . . .	Number	 00000200h   
+WS_EX_COMPOSITED . . . . . . . .	Number	 02000000h   
+WS_EX_CONTEXTHELP  . . . . . . .	Number	 00000400h   
+WS_EX_CONTROLPARENT  . . . . . .	Number	 00010000h   
+WS_EX_DLGMODALFRAME  . . . . . .	Number	 00000001h   
+WS_EX_LEFTSCROLLBAR  . . . . . .	Number	 00004000h   
+WS_EX_LEFT . . . . . . . . . . .	Number	 00000000h   
+WS_EX_LTRREADING . . . . . . . .	Number	 00000000h   
+WS_EX_MDICHILD . . . . . . . . .	Number	 00000040h   
+WS_EX_NOPARENTNOTIFY . . . . . .	Number	 00000004h   
+WS_EX_OVERLAPPEDWINDOW . . . . .	Number	 00000300h   
+WS_EX_PALETTEWINDOW  . . . . . .	Number	 00000188h   
+WS_EX_RIGHTSCROLLBAR . . . . . .	Number	 00000000h   
+WS_EX_RIGHT  . . . . . . . . . .	Number	 00001000h   
+WS_EX_RTLREADING . . . . . . . .	Number	 00002000h   
+WS_EX_STATICEDGE . . . . . . . .	Number	 00020000h   
+WS_EX_TOOLWINDOW . . . . . . . .	Number	 00000080h   
+WS_EX_TOPMOST  . . . . . . . . .	Number	 00000008h   
+WS_EX_TRANSPARENT  . . . . . . .	Number	 00000020h   
+WS_EX_WINDOWEDGE . . . . . . . .	Number	 00000100h   
+WS_GROUP . . . . . . . . . . . .	Number	 00020000h   
+WS_HSCROLL . . . . . . . . . . .	Number	 00100000h   
+WS_ICONIC  . . . . . . . . . . .	Number	 20000000h   
+WS_MAXIMIZEBOX . . . . . . . . .	Number	 00010000h   
+WS_MAXIMIZE  . . . . . . . . . .	Number	 01000000h   
+WS_MINIMIZEBOX . . . . . . . . .	Number	 00020000h   
+WS_MINIMIZE  . . . . . . . . . .	Number	 20000000h   
+WS_OVERLAPPEDWINDOW  . . . . . .	Number	 00CF0000h   
+WS_OVERLAPPED  . . . . . . . . .	Number	 00000000h   
+WS_POPUPWINDOW . . . . . . . . .	Number	 80880000h   
+WS_POPUP . . . . . . . . . . . .	Number	 -80000000h   
+WS_SIZEBOX . . . . . . . . . . .	Number	 00040000h   
+WS_SYSMENU . . . . . . . . . . .	Number	 00080000h   
+WS_TABSTOP . . . . . . . . . . .	Number	 00010000h   
+WS_THICKFRAME  . . . . . . . . .	Number	 00040000h   
+WS_TILEDWINDOW . . . . . . . . .	Number	 00CF0000h   
+WS_TILED . . . . . . . . . . . .	Number	 00000000h   
+WS_VISIBLE . . . . . . . . . . .	Number	 10000000h   
+WS_VSCROLL . . . . . . . . . . .	Number	 00200000h   
+aboutText  . . . . . . . . . . .	Byte	 0000000D _DATA	
+asciiShift . . . . . . . . . . .	Number	 00000030h   
+backgroundColor  . . . . . . . .	Number	 00AECAA7h   
+caption  . . . . . . . . . . . .	Byte	 00000000 _DATA	
+commandLine  . . . . . . . . . .	DWord	 0000014F _DATA	
+congatulationsText . . . . . . .	Byte	 000000E5 _DATA	
+emptyTileColor . . . . . . . . .	Number	 00A0B89Ah   
+exitConfirmationText . . . . . .	Byte	 00000044 _DATA	
+hInstance  . . . . . . . . . . .	DWord	 0000014B _DATA	
+hWnd . . . . . . . . . . . . . .	DWord	 00000153 _DATA	
+howToText  . . . . . . . . . . .	Byte	 00000066 _DATA	
+initialSwapCount . . . . . . . .	Number	 00000064h   
+lgfnt  . . . . . . . . . . . . .	LOGFONTA  000000FF _DATA	
+newGameConfirmationText  . . . .	Byte	 000000C4 _DATA	
+prndMagicNumber  . . . . . . . .	Number	 08088405h   
+start  . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+szClassName  . . . . . . . . . .	Byte	 00000058 _DATA	
+tileBackgroundColor  . . . . . .	Number	 00A5FFFFh   
+tileBorderMargin . . . . . . . .	Number	 0000001Ah   
+tileMargin . . . . . . . . . . .	Number	 0000000Ch   
+tileRoundedEllipseSize . . . . .	Number	 00000014h   
+tileSize . . . . . . . . . . . .	Number	 00000067h   
+tileTextColor  . . . . . . . . .	Number	 00404040h   
+tilesArray . . . . . . . . . . .	Byte	 0000013B _DATA	
+windowClientSize . . . . . . . .	Number	 000001F4h   
+windowHeight . . . . . . . . . .	Number	 00000233h   
+windowWidth  . . . . . . . . . .	Number	 00000208h   
+
+	   9 Warnings
+	   0 Errors

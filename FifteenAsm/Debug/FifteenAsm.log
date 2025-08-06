@@ -1,0 +1,11 @@
+﻿  Assembling Main.asm...
+Main.asm(144): warning A6004: procedure argument or local not referenced : hPrevInst
+Main.asm(144): warning A6004: procedure argument or local not referenced : CmdLine
+Main.asm(144): warning A6004: procedure argument or local not referenced : CmdShow
+Main.asm(323): warning A6004: procedure argument or local not referenced : hWin
+Main.asm(323): warning A6004: procedure argument or local not referenced : rectLeft
+Main.asm(323): warning A6004: procedure argument or local not referenced : rectTop
+Main.asm(323): warning A6004: procedure argument or local not referenced : rectRight
+Main.asm(323): warning A6004: procedure argument or local not referenced : rectBottom
+Main.asm(548): warning A6004: procedure argument or local not referenced : lParam
+  FifteenAsm.vcxproj -> C:\Users\a_dvo\OneDrive\Рабочий стол\Personal\2024-2025\Ассемблер\Практика 1\FifteenAsm-main\Debug\FifteenAsm.exe

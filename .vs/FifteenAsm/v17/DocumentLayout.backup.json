@@ -1,0 +1,103 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Main.asm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|solutionrelative:Main.asm||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiConstants.inc||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|solutionrelative:WinApiConstants.inc||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiProto.inc||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|solutionrelative:WinApiProto.inc||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\AppConstants.inc||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|solutionrelative:AppConstants.inc||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Fifteenicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{A119C989-F23C-429E-B3DD-91F8C5AE4605}|FifteenAsm.vcxproj|solutionrelative:Fifteenicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Fifteenicon.ico - Icon [16x16, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, BMP]",
+              "DocumentMoniker": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Fifteenicon.ico",
+              "RelativeDocumentMoniker": "Fifteenicon.ico",
+              "ToolTip": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Fifteenicon.ico - Icon [16x16, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, BMP]",
+              "RelativeToolTip": "Fifteenicon.ico - Icon [16x16, 32-\u0440\u0430\u0437\u0440\u044F\u0434\u043D\u043E\u0435, BMP]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
+              "WhenOpened": "2024-10-19T21:46:29.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "WinApiConstants.inc",
+              "DocumentMoniker": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiConstants.inc",
+              "RelativeDocumentMoniker": "WinApiConstants.inc",
+              "ToolTip": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiConstants.inc",
+              "RelativeToolTip": "WinApiConstants.inc",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-10-19T21:45:31.649Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "WinApiProto.inc",
+              "DocumentMoniker": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiProto.inc",
+              "RelativeDocumentMoniker": "WinApiProto.inc",
+              "ToolTip": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\WinApiProto.inc",
+              "RelativeToolTip": "WinApiProto.inc",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-10-19T21:45:28.032Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AppConstants.inc",
+              "DocumentMoniker": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\AppConstants.inc",
+              "RelativeDocumentMoniker": "AppConstants.inc",
+              "ToolTip": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\AppConstants.inc",
+              "RelativeToolTip": "AppConstants.inc",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-10-19T21:44:05.689Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Main.asm",
+              "DocumentMoniker": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Main.asm",
+              "RelativeDocumentMoniker": "Main.asm",
+              "ToolTip": "C:\\Users\\a_dvo\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Personal\\2024-2025\\\u0410\u0441\u0441\u0435\u043C\u0431\u043B\u0435\u0440\\\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 1\\FifteenAsm-main\\Main.asm",
+              "RelativeToolTip": "Main.asm",
+              "ViewState": "AgIAAAICAAAAAAAAAAAAAMABAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2024-10-19T20:42:59.115Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
